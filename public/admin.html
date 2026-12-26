@@ -1,0 +1,15 @@
+<!doctype html><html lang="sq"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin – Taverrna Durrsake</title>
+<style>body{font:16px system-ui;background:#0b0a08;color:#f6eedc;max-width:520px;margin:auto;padding:16px}textarea,input,button{width:100%;box-sizing:border-box;font:inherit;padding:10px;margin:4px 0 14px;border-radius:8px}button{background:#e2b85c;border:0;font-weight:700}img{max-width:160px;display:block}</style>
+<h2>Admin</h2><input id="code" type="password" placeholder="Kodi"><button id="in">Hyr</button><div id="p" hidden><div id="f"></div><button id="save">Ruaj ndryshimet</button></div><p id="m"></p>
+<script>
+const $=i=>document.getElementById(i);let data={};
+async function api(body){const r=await fetch('/api',{method:'POST',body:JSON.stringify({...body,code:$('code').value})});if(!r.ok)throw r.status;return r.json()}
+const fail=e=>$('m').textContent=e==401?'Kodi gabim.':'Gabim: '+e;
+$('in').onclick=async()=>{try{data=await api({});const doc=new DOMParser().parseFromString(await(await fetch('/')).text(),'text/html');
+ $('f').replaceChildren(...[...doc.querySelectorAll('[data-k]')].map(el=>{const k=el.dataset.k,w=document.createElement('label');w.textContent=el.dataset.n;
+  if(el.tagName=='IMG'){const im=new Image(),i=document.createElement('input');im.src=data[k]||el.getAttribute('src');i.type='file';i.accept='image/*';
+   i.onchange=async()=>{if(!i.files[0])return;const b=await createImageBitmap(i.files[0]),s=Math.min(1,900/b.width),c=document.createElement('canvas');c.width=b.width*s;c.height=b.height*s;c.getContext('2d').drawImage(b,0,0,c.width,c.height);data[k]=im.src=c.toDataURL('image/jpeg',.75)};w.append(im,i)}
+  else{const t=document.createElement('textarea');t.value=data[k]??el.textContent;t.oninput=()=>data[k]=t.value;w.append(t)}return w}));
+ $('p').hidden=false;$('m').textContent=''}catch(e){fail(e)}};
+$('save').onclick=async()=>{try{await api({data});$('m').textContent='U ruajt. Rifresko faqen.'}catch(e){fail(e)}};
+</script></html>

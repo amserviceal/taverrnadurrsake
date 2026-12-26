@@ -1,0 +1,28 @@
+<!doctype html><html lang="sq"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Taverrna Durrsake – Një shije që nuk harrohet</title>
+<style>:root{--g:#e2b85c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#0b0a08;color:#f6eedc;font:17px/1.6 Georgia,serif;text-align:center}
+nav{position:sticky;top:0;background:#000e;padding:10px;border-bottom:1px solid #5c4a22;z-index:2}nav a{color:var(--g);text-decoration:none;margin:0 8px;font-size:15px}
+section{max-width:900px;margin:auto;padding:40px 16px}h2{color:var(--g);font-size:30px;margin:0 0 20px}img{max-width:100%;border-radius:14px}
+.b{display:inline-block;margin:6px;padding:12px 20px;border-radius:30px;border:1px solid var(--g);color:var(--g);text-decoration:none}.b.f{background:var(--g);color:#000;font-weight:700}
+.gr{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.gr img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.c{border:1px solid #5c4a22;border-radius:16px;padding:20px;background:#15120d}.c b{display:block;font-size:30px;color:var(--g)}[data-k]{white-space:pre-line}footer{padding:24px;color:#9c8f70}</style>
+<nav><a href="#menu">Menu</a><a href="#evente">Evente</a><a href="#foto">Foto</a><a href="#kontakt">Rezervo</a></nav>
+<section><img data-k="logo" data-n="Logo" src="logo.jpg" alt="Taverrna Durrsake" width="360"><h1 data-k="slogan" data-n="Slogani">Një shije që nuk harrohet</h1><p data-k="desc" data-n="Përshkrimi">Produkte mishi të freskëta në zgarë · Bistro · Piceri</p>
+<a class="b f" href="#kontakt">Rezervo tani</a><a class="b" href="#menu">Shiko menunë</a></section>
+<section id="menu"><h2>Menu fikse · Guzhina italiane</h2><div class="gr">
+<div class="c"><h3>Dreka</h3><p data-k="dreka" data-n="Dreka (orari dhe përmbajtja)">11:00 – 14:30
+1 antipastë
+Pjata e parë, e dytë, ëmbëlsirë dhe 1 pije</p><b data-k="c0" data-n="Çmimi i drekës">1400 Lekë</b>për person</div>
+<div class="c"><h3>Darka</h3><p data-k="darka" data-n="Darka (orari dhe përmbajtja)">18:00 – 22:30
+2 antipasta
+Pjata e parë, e dytë, ëmbëlsirë dhe 1 pije</p><b data-k="c1" data-n="Çmimi i darkës">1800 Lekë</b>për person</div>
+<div class="c"><h3>Menu peshku</h3><p data-k="peshku" data-n="Menu peshku">Vetëm ditën e martë dhe të premten</p><b data-k="c2" data-n="Çmimi i peshkut">2000 Lekë</b>për person</div></div></section>
+<section id="evente"><h2>Ofrojmë</h2><div class="gr"><div class="c" data-k="ev0" data-n="Evente 1">💍 Dasma dhe fejesa</div><div class="c" data-k="ev1" data-n="Evente 2">🎂 Ditëlindje</div><div class="c" data-k="ev2" data-n="Evente 3">🎉 Festa e evente të tjera</div></div></section>
+<section id="foto"><h2>Nga kuzhina jonë</h2><div class="gr"><img data-k="f1" data-n="Foto 1" src="f1.jpg" alt="Salsiçe në zgarë"><img data-k="f2" data-n="Foto 2" src="f2.jpg" alt="Mish në zgarë"><img data-k="f3" data-n="Foto 3" src="f3.jpg" alt="Qofte me djathë dhe proshutë"><img data-k="f4" data-n="Foto 4" src="f4.jpg" alt="Ëmbëlsira"></div></section>
+<section id="kontakt"><h2>Rezervo</h2><img data-k="jashte" data-n="Foto nga jashtë" src="jashte.jpg" alt="Taverrna nga jashtë" loading="lazy"><p data-k="adresa" data-n="Adresa">Rruga A. Goga, Trecesma, Durrës</p>
+<a class="b f" href="https://ig.me/m/taverrna_durrsake">Rezervo në DM</a><a class="b f" href="https://wa.me/355692144380">WhatsApp</a><a class="b" href="tel:+355692144380">📞 <span data-k="tel" data-n="Telefoni (p.sh. 069 214 4380)">069 214 4380</span></a><br>
+<a class="b" href="https://www.google.com/maps/search/?api=1&query=Taverrna+Durrsake+Durres">📍 Google Maps</a><a class="b" href="https://maps.apple.com/?q=Taverrna+Durrsake+Durres">🍎 Apple Maps</a><a class="b" href="https://www.instagram.com/taverrna_durrsake/">Instagram</a></section>
+<footer>© Taverrna Durrsake</footer>
+<script>
+fetch('/api').then(r=>r.ok?r.json():{}).then(d=>{for(const el of document.querySelectorAll('[data-k]')){const v=d[el.dataset.k];if(v==null)continue;if(el.tagName=='IMG')el.src=v;else el.textContent=v}
+if(d.tel){const n='355'+d.tel.replace(/\D/g,'').replace(/^(355|0)/,'');document.querySelector('a[href^="tel:"]').href='tel:+'+n;document.querySelector('a[href*="wa.me"]').href='https://wa.me/'+n}}).catch(()=>{});
+</script></html>
